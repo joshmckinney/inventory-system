@@ -20,23 +20,27 @@ public class Inventory {
 
     // Functions
     public static Part lookupPart(int partId) {
-        if(!(getLookupPart().isEmpty())) {
+        if (!(getLookupPart().isEmpty())) {
             getLookupPart().clear();
         }
-        for(Part part : Inventory.getAllParts()) {
-            if(part.getId() == partId) {
+        for (Part part : Inventory.getAllParts()) {
+            if (part.getId() == partId) {
                 lookupPart.add(part);
+                return part;
             }
-            return part;
         }
         return null;
     }
+
     public static Product lookupProduct(int productId) {
-        for(Product product : Inventory.getAllProducts()) {
-            if(product.getId() == productId) {
+        if (!(getLookupProduct().isEmpty())) {
+            getLookupProduct().clear();
+        }
+        for (Product product : Inventory.getAllProducts()) {
+            if (product.getId() == productId) {
                 lookupProduct.add(product);
+                return product;
             }
-            return product;
         }
         return null;
     }

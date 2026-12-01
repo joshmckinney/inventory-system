@@ -346,7 +346,7 @@ public class AddProductController {
         apartNameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
         apartStockCol.setCellValueFactory(new PropertyValueFactory<>("stock"));
         apartPriceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
-        associatedPartTableView.getSortOrder().add(partNameCol);
+        associatedPartTableView.getSortOrder().add(apartNameCol);
         NumberFormat formataPartPrice = NumberFormat.getCurrencyInstance();
         apartPriceCol.setCellFactory(tc -> new TableCell<Part, Double>() {
 

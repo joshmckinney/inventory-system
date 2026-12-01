@@ -134,7 +134,7 @@ public class ModifyProductController {
                 tempParts.add(selectedPart);
                 listTE.add(selectedPart);
                 associatedPartTableView.setItems(getListTE());
-                associatedPartTableView.getSortOrder().add(partNameCol);
+                associatedPartTableView.getSortOrder().add(apartNameCol);
             } else {
                 System.out.println("Existing part not added");
                 VBox v = new VBox();
@@ -190,7 +190,7 @@ public class ModifyProductController {
                     listTE.remove(delPart);
                     deleteParts.add(delPart);
                     associatedPartTableView.setItems(getListTE());
-                    associatedPartTableView.getSortOrder().add(partNameCol);
+                    associatedPartTableView.getSortOrder().add(apartNameCol);
                     associatedPartTableView.refresh();
                 } catch (NullPointerException ex) {
                     System.out.println("ID does not exist to delete!!!");
@@ -383,7 +383,7 @@ public class ModifyProductController {
         apartPriceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
         associatedPartTableView.getSortOrder().add(apartNameCol);
         NumberFormat formatPartPrice1 = NumberFormat.getCurrencyInstance();
-        partPriceCol.setCellFactory(tc -> new TableCell<Part, Double>() {
+        apartPriceCol.setCellFactory(tc -> new TableCell<Part, Double>() {
 
             @Override
             protected void updateItem(Double price, boolean empty) {
